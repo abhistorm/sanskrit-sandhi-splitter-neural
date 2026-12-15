@@ -1,0 +1,246 @@
+{
+  "config": {
+    "seed": 42,
+    "generator_beta": 2.0,
+    "lexicon_size": 543,
+    "train_compounds": 6000,
+    "dev_compounds": 600,
+    "test_compounds": 1500,
+    "test_lengths": {
+      "2": 500,
+      "3": 500,
+      "4": 500
+    },
+    "training_pairs": {
+      "positives": 12000,
+      "hard_negatives": 621,
+      "random_negatives": 11270
+    },
+    "decoder_weights": {
+      "w_freq": 0.0,
+      "w_pair": 0.8,
+      "word_penalty": -1.0
+    },
+    "dev_exact_match_neural": 0.98,
+    "test_fraction_ambiguous": 0.09,
+    "test_mean_segmentations_capped24": 1.1066666666666667,
+    "train_loss_first_epoch": 0.7724743417561551,
+    "train_loss_last_epoch": 0.624645879983451,
+    "data_note": "Synthetic compounds generated from a hand-built lexicon with documented sandhi rules; test compounds are unseen word combinations."
+  },
+  "metrics": {
+    "greedy": {
+      "n": 1500,
+      "exact_match": 0.43133333333333335,
+      "boundary_precision": 0.9991503823279524,
+      "boundary_recall": 0.392,
+      "boundary_f1": 0.5630835527890831,
+      "word_accuracy": 0.4053333333333333,
+      "errors": {
+        "correct": 647,
+        "wrong_same_count": 7,
+        "wrong_count": 0,
+        "no_segmentation": 846
+      },
+      "exact_by_length": {
+        "2": {
+          "correct": 290,
+          "total": 500,
+          "accuracy": 0.58
+        },
+        "3": {
+          "correct": 199,
+          "total": 500,
+          "accuracy": 0.398
+        },
+        "4": {
+          "correct": 158,
+          "total": 500,
+          "accuracy": 0.316
+        }
+      }
+    },
+    "unigram_dp": {
+      "n": 1500,
+      "exact_match": 0.948,
+      "boundary_precision": 0.9806873977086743,
+      "boundary_recall": 0.9986666666666667,
+      "boundary_f1": 0.9895953757225434,
+      "word_accuracy": 0.982,
+      "errors": {
+        "correct": 1422,
+        "wrong_same_count": 23,
+        "wrong_count": 55,
+        "no_segmentation": 0
+      },
+      "exact_by_length": {
+        "2": {
+          "correct": 489,
+          "total": 500,
+          "accuracy": 0.978
+        },
+        "3": {
+          "correct": 468,
+          "total": 500,
+          "accuracy": 0.936
+        },
+        "4": {
+          "correct": 465,
+          "total": 500,
+          "accuracy": 0.93
+        }
+      }
+    },
+    "neural_dp": {
+      "n": 1500,
+      "exact_match": 0.978,
+      "boundary_precision": 0.9980013324450366,
+      "boundary_recall": 0.9986666666666667,
+      "boundary_f1": 0.9983338887037654,
+      "word_accuracy": 0.992,
+      "errors": {
+        "correct": 1467,
+        "wrong_same_count": 31,
+        "wrong_count": 2,
+        "no_segmentation": 0
+      },
+      "exact_by_length": {
+        "2": {
+          "correct": 495,
+          "total": 500,
+          "accuracy": 0.99
+        },
+        "3": {
+          "correct": 491,
+          "total": 500,
+          "accuracy": 0.982
+        },
+        "4": {
+          "correct": 481,
+          "total": 500,
+          "accuracy": 0.962
+        }
+      }
+    }
+  },
+  "examples_neural_correct_unigram_wrong": [
+    {
+      "surface": "vyayanāthavīthyāśrama",
+      "gold": [
+        "vyaya",
+        "nātha",
+        "vīthī",
+        "āśrama"
+      ],
+      "unigram_dp": [
+        "vyaya",
+        "na",
+        "atha",
+        "vīthī",
+        "āśrama"
+      ],
+      "neural_dp": [
+        "vyaya",
+        "nātha",
+        "vīthī",
+        "āśrama"
+      ]
+    },
+    {
+      "surface": "tatsūryendra",
+      "gold": [
+        "tat",
+        "sūryā",
+        "indra"
+      ],
+      "unigram_dp": [
+        "tat",
+        "sūrya",
+        "indra"
+      ],
+      "neural_dp": [
+        "tat",
+        "sūryā",
+        "indra"
+      ]
+    },
+    {
+      "surface": "aṅgaṇavidyāpriya",
+      "gold": [
+        "aṅgaṇa",
+        "vidyā",
+        "apriya"
+      ],
+      "unigram_dp": [
+        "aṅgaṇa",
+        "vidyā",
+        "priya"
+      ],
+      "neural_dp": [
+        "aṅgaṇa",
+        "vidyā",
+        "apriya"
+      ]
+    },
+    {
+      "surface": "puruṣārthavidyāsadā",
+      "gold": [
+        "puruṣārtha",
+        "vidyā",
+        "sadā"
+      ],
+      "unigram_dp": [
+        "puruṣa",
+        "artha",
+        "vidyā",
+        "sadā"
+      ],
+      "neural_dp": [
+        "puruṣārtha",
+        "vidyā",
+        "sadā"
+      ]
+    },
+    {
+      "surface": "kārāmāprabhu",
+      "gold": [
+        "kā",
+        "rāmā",
+        "prabhu"
+      ],
+      "unigram_dp": [
+        "kaḥ",
+        "rāmā",
+        "prabhu"
+      ],
+      "neural_dp": [
+        "kā",
+        "rāmā",
+        "prabhu"
+      ]
+    },
+    {
+      "surface": "āhāraśaradcintānādi",
+      "gold": [
+        "āhāra",
+        "śarad",
+        "cintā",
+        "anādi"
+      ],
+      "unigram_dp": [
+        "āhāra",
+        "śarad",
+        "cintā",
+        "na",
+        "ādi"
+      ],
+      "neural_dp": [
+        "āhāra",
+        "śarad",
+        "cintā",
+        "anādi"
+      ]
+    }
+  ],
+  "runtime_seconds": 91.0
+}
